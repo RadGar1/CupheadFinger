@@ -1,0 +1,27 @@
+﻿using Terraria;
+using Terraria.ModLoader;
+
+namespace CupheadFinger.Projectiles
+{
+    internal class Charge : ModProjectile
+    {
+        public override void SetDefaults()
+        {
+            Projectile.aiStyle = 0;
+            Projectile.timeLeft = 300;
+            Projectile.width = 16; //Set the hitbox width
+            Projectile.height = 14; //Set the hitbox height
+            Projectile.penetrate = 3;
+            Projectile.damage *= 3;
+            Projectile.friendly = true; //Tells the game whether it is friendly to players/friendly npcs or not
+            Projectile.hostile = false; //Tells the game whether it is hostile to players or not
+            Projectile.tileCollide = true; //Tells the game whether or not it can collide with a tile
+            Projectile.ignoreWater = true; //Tells the game whether or not projectile will be affected by water
+            Projectile.DamageType = DamageClass.Magic; //Tells the game whether it is a ranged projectile or not
+        }
+        public override void AI()
+        {
+            Projectile.rotation = Projectile.velocity.ToRotation();
+        }
+    }
+}

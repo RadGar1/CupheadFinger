@@ -1,0 +1,3 @@
+displayName = Cupead Finger
+author = Frogmind
+version = 0.1
